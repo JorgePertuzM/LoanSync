@@ -1,3 +1,4 @@
+/* css/support.css */
 /* =========================================
    VARIABLES Y CONFIGURACIÓN BASE
    ========================================= */
@@ -385,24 +386,100 @@ code {
 
 
 /* =========================================
-   RESPONSIVE (ADAPTABILIDAD)
+   RESPONSIVE OPTIMIZADO (REEMPLAZO COMPLETO)
    ========================================= */
+
+/* 1. Botón para menú móvil (Oculto por defecto en PC) */
+.mobile-menu-toggle {
+    display: none;
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1100;
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    align-items: center;
+    justify-content: center;
+}
+
+/* 2. Tablets y Laptops pequeñas (Ocultamos el TOC derecho) */
 @media (max-width: 1100px) {
-    body.docs-layout { grid-template-columns: var(--sidebar-width) 1fr; }
+    body.docs-layout { 
+        grid-template-columns: var(--sidebar-width) 1fr; 
+    }
     .docs-toc { display: none; }
 }
 
+/* 3. Móviles (Ajuste estructural total) */
 @media (max-width: 768px) {
-    body.docs-layout { grid-template-columns: 1fr; }
-    .docs-sidebar { display: none; }
-    .docs-main { padding: 40px 20px; }
+    body.docs-layout { 
+        grid-template-columns: 1fr; 
+    }
+
+    /* Mostramos el botón de hamburguesa */
+    .mobile-menu-toggle { display: flex; }
+
+    /* El Sidebar se convierte en un menú lateral deslizable */
+    .docs-sidebar {
+        position: fixed;
+        left: -100%; /* Escondido a la izquierda */
+        top: 0;
+        z-index: 1050;
+        transition: 0.3s ease;
+        width: 280px;
+        height: 100vh;
+        box-shadow: 20px 0 50px rgba(0,0,0,0.2);
+    }
+
+    /* Clase que activará el JS para mostrar el menú */
+    .docs-sidebar.active {
+        left: 0;
+    }
+
+    /* Ajustamos el contenido principal para que no se vea apretado */
+    .docs-main { 
+        padding: 80px 20px 40px 20px; /* 80px arriba para no tapar con el botón */
+        max-width: 100%;
+    }
+
+    .article-header h1 {
+        font-size: 1.8rem;
+    }
+
+    /* Evitamos que las fórmulas se corten o rompan el diseño */
+    .code-content {
+        font-size: 1rem;
+        padding: 20px 10px;
+        overflow-x: auto; 
+    }
+
+    .formula-grid {
+        grid-template-columns: 1fr; /* Una fórmula sobre otra */
+    }
 }
 
-/* Ajuste para móviles */
+/* 4. Ajustes finos para celulares muy pequeños */
 @media (max-width: 480px) {
     .floating-banner {
-        width: calc(100% - 50px);
-        right: 25px;
-        left: 25px;
+        width: calc(100% - 40px);
+        right: 20px;
+        left: 20px;
+        bottom: 15px;
+        padding: 20px;
+    }
+    
+    .btn-consultancy {
+        padding: 12px;
+    }
+
+    .footer-content {
+        padding: 0 10px;
     }
 }
