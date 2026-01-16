@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soporte Técnico | LoanSync Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/support.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="support-container">
+            <header class="support-header">
+                <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Volver al Calculador</a>
+                <h1>Centro de Soporte <span>Técnico</span></h1>
+                <p>Documentación de lógica y parámetros de LoanSync Pro</p>
+            </header>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span><i class="fa-solid fa-right-to-bracket"></i> Parámetros de Entrada</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Para un cálculo preciso y sincronizado, el sistema requiere tres datos fundamentales:</p>
+                        <ul>
+                            <li><strong>Interés Mensual:</strong> Porcentaje de rédito nominal pactado por mes.</li>
+                            <li><strong>Saldo Total con Interés:</strong> Suma total proyectada de las cuotas pendientes (Capital + Interés).</li>
+                            <li><strong>Cuotas Faltantes:</strong> Cantidad de periodos quincenales restantes en el plan de pagos.</li>
+                        </ul>
+                        <p><small><em>*Nota: La cuota quincenal es calculada automáticamente por el sistema para eliminar el error humano.</em></small></p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span><i class="fa-solid fa-gears"></i> Lógica de Procesamiento Interno</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p>El sistema opera bajo un <strong>Algoritmo de Tasa Efectiva Quincenal</strong> mediante la fórmula de equivalencia:</p>
+                        <p style="text-align: center; font-family: monospace; background: #f1f5f9; padding: 10px; border-radius: 6px;">
+                            $i_{q} = (1 + i_{m})^{1/2} - 1$
+                        </p>
+                        <p>Primero, se determina la <strong>Cuota Quincenal de Sincronización</strong> dividiendo el Saldo Total entre los periodos. Luego, se aplica el <strong>Factor Francés de Amortización</strong> para extraer el valor presente (Capital) de forma exacta, evitando estimaciones lineales simples.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span><i class="fa-solid fa-right-from-bracket"></i> Valores de Salida (Resultados)</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p>El sistema entrega tres resultados clave:</p>
+                        <ul>
+                            <li><strong>Cuota Quincenal Calculada:</strong> El monto fijo resultante de la distribución del saldo.</li>
+                            <li><strong>Capital Calculado (Salida):</strong> El dinero real (valor presente) que el cliente adeuda hoy, excluyendo intereses futuros.</li>
+                            <li><strong>Tasa Quincenal Efectiva:</strong> Indicador de auditoría para verificar la transparencia del cálculo.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="support-footer">
+                <p>© 2026 Desarrollado por Ing. Jorge Pertuz M.</p>
+                <p>Expertise en Sistemas SaaS y Web Applications a la medida.</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.accordion-header').forEach(button => {
+            button.addEventListener('click', () => {
+                const accordionItem = button.parentElement;
+                const isActive = accordionItem.classList.contains('active');
+                
+                // Cerrar otros items (opcional, para un efecto más limpio)
+                document.querySelectorAll('.accordion-item').forEach(item => item.classList.remove('active'));
+                
+                if (!isActive) {
+                    accordionItem.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

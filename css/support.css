@@ -1,0 +1,66 @@
+/* Soporte Técnico - Estilos Especiales */
+.support-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.support-header { margin-bottom: 30px; }
+.support-header h1 { font-size: 22px; color: #0f172a; margin: 15px 0 5px; }
+.support-header h1 span { color: #2563eb; }
+.back-link { text-decoration: none; color: #64748b; font-size: 14px; font-weight: 600; transition: 0.2s; }
+.back-link:hover { color: #2563eb; }
+
+/* Acordeón */
+.accordion { display: flex; flex-direction: column; gap: 10px; }
+.accordion-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    transition: 0.3s;
+}
+
+.accordion-header {
+    width: 100%;
+    padding: 18px 22px;
+    background: none;
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.accordion-header i { color: #2563eb; }
+.accordion-header .fa-chevron-down { font-size: 12px; transition: 0.3s; color: #94a3b8; }
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 22px;
+    transition: 0.3s ease-out;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Estado Activo */
+.accordion-item.active { border-color: #2563eb; box-shadow: 0 4px 12px rgba(37,99,235,0.08); }
+.accordion-item.active .accordion-content { max-height: 300px; padding-bottom: 22px; }
+.accordion-item.active .fa-chevron-down { transform: rotate(180deg); }
+
+.support-footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 12px;
+    color: #94a3b8;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 20px;
+}

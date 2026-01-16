@@ -1,0 +1,94 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoanSync Pro | Financial Calculator</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="main-wrapper">
+        <div class="calc-card">
+            <header class="calc-header">
+                <div class="logo-area">
+                    <span class="logo-icon"></span>
+                    <h1>LoanSync <span>Pro</span></h1>
+                </div>
+                <p>Cálculo de Valor Presente y Sincronización de Capital</p>
+            </header>
+
+            <form id="loan-form" class="loan-form">
+                <div class="field-row">
+                    <label for="interesMensual">Interés mensual (%)</label>
+                    <input type="number" id="interesMensual" step="0.001" placeholder="0.000" required>
+                </div>
+
+                <div class="field-row">
+                    <label for="saldoTotal">Saldo total con interés</label>
+                    <input type="number" id="saldoTotal" step="0.01" placeholder="0.00" required>
+                </div>
+
+                <div class="field-row">
+                    <label for="periodos">Cuotas quincenales faltantes</label>
+                    <input type="number" id="periodos" placeholder="0" required>
+                </div>
+
+                <div id="cuota-display" class="field-row hidden"
+                    style="margin-bottom: 25px; background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px dashed var(--accent);">
+                    <label style="color: var(--accent); font-size: 11px;">Cuota Quincenal Calculada:</label>
+                    <span id="resCuota" style="font-size: 18px; font-weight: 700; color: var(--primary);">$0.00</span>
+                </div>
+
+                <button type="submit" class="btn-primary">Ejecutar Cálculo</button>
+            </form>
+
+            <div id="results" class="results-panel hidden">
+                <div class="result-main">
+                    <button id="btnCopiar" class="btn-copy" title="Copiar monto">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+
+                    <span class="result-label">Capital calculado (Salida)</span>
+                    <span id="resCapital" class="result-value">$0.00</span>
+                </div>
+                <div class="result-meta">
+                    <span>Tasa quincenal efectiva: <strong id="resTasa">0%</strong></span>
+                </div>
+            </div>
+
+            <footer class="calc-footer">
+                <p>Creado por <strong>Ingeniero Jorge Pertuz M.</strong></p>
+                <a href="https://www.linkedin.com/in/ingjorgepertuz/" target="_blank" class="linkedin-link">
+                    Ver Perfil Profesional
+                </a>
+            </footer>
+
+            <div class="support-link-container">
+                <a href="soporte.html" class="support-link">
+                    <i class="fa-solid fa-circle-info"></i> Guía Técnica de Operación
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="promo-banner" class="promo-banner">
+        <div class="promo-content">
+            <span class="promo-badge">Expert Services</span>
+            <h3>Full Stack Development</h3>
+            <p>Sistemas Web a medida y soluciones SaaS escalables.</p>
+            <a href="https://www.linkedin.com/in/ingjorgepertuz/" target="_blank" class="btn-promo">Contratar
+                Consultoría</a>
+            <button id="close-promo" class="close-btn">&times;</button>
+        </div>
+    </div>
+
+    <script src="js/calculator.js"></script>
+</body>
+
+</html>

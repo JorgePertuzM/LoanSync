@@ -1,0 +1,215 @@
+/* css/style.css - Estilos para la Calculadora de Préstamos */
+:root {
+    --primary: #0f172a;
+    --accent: #2563eb;
+    --bg: #f8fafc;
+    --text: #334155;
+    --border: #e2e8f0;
+    --card: #ffffff;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.main-wrapper { padding: 20px; width: 100%; max-width: 500px; }
+
+.calc-card {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+    padding: 40px;
+    border: 1px solid var(--border);
+}
+
+.calc-header { text-align: center; margin-bottom: 30px; }
+.logo-area { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; }
+.logo-area h1 { margin: 0; font-size: 24px; font-weight: 800; color: var(--primary); }
+.logo-area span { color: var(--accent); }
+.calc-header p { margin: 0; font-size: 14px; color: #64748b; }
+
+.loan-form .field-row {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label { font-size: 13px; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+
+input {
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+/* Eliminar flechas en Chrome, Safari, Edge y Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Eliminar flechas en Firefox y compatibilidad estándar */
+input[type=number] {
+    -moz-appearance: textfield; /* Para versiones antiguas de Firefox */
+    appearance: textfield;      /* Propiedad estándar que pide el editor */
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.1s, background 0.2s;
+}
+
+.btn-primary:active { transform: scale(0.98); }
+
+.results-panel {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1.5px dashed var(--border);
+}
+
+.result-main {
+    background: #f1f5f9;
+    padding: 25px 20px;
+    border-radius: 12px;
+    text-align: center;
+    position: relative;
+}
+
+.result-label { display: block; font-size: 12px; font-weight: 700; color: #64748b; margin-bottom: 5px; }
+.result-value { font-size: 32px; font-weight: 800; color: var(--accent); }
+.result-meta { text-align: center; margin-top: 15px; font-size: 13px; color: #94a3b8; }
+
+.calc-footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+.linkedin-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+/* Botón de copia minimalista */
+.btn-copy {
+    position: absolute; /* Posicionamiento libre */
+    top: 12px;          /* Distancia desde el borde superior */
+    right: 12px;        /* Distancia desde el borde derecho */
+    background: #ffffff; /* Fondo blanco para que destaque */
+    border: 1px solid var(--border);
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 1rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px; /* Botón cuadrado redondeado profesional */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.btn-copy:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Animación de éxito al copiar */
+.btn-copy.copied {
+    color: #10b981;
+    border-color: #10b981;
+    background: #f0fdf4;
+}
+
+/* Estilos para el enlace de Soporte en Index */
+.support-link-container {
+    margin-top: 20px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+}
+
+.support-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b; /* Gris elegante */
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: transparent;
+}
+
+.support-link i {
+    font-size: 14px;
+    color: var(--accent); /* Azul distintivo */
+}
+
+.support-link:hover {
+    color: var(--accent);
+    background: rgba(37, 99, 235, 0.05); /* Sutil fondo azul al pasar el mouse */
+    transform: translateY(-1px);
+}
+
+
+/* Banner Publicitario */
+.promo-banner {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 300px;
+    background: var(--primary);
+    color: white;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    z-index: 100;
+    transform: translateY(150%);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.promo-banner.active { transform: translateY(0); }
+.promo-badge { background: var(--accent); font-size: 10px; padding: 4px 8px; border-radius: 4px; font-weight: 700; }
+.promo-content h3 { margin: 12px 0 8px; font-size: 18px; }
+.promo-content p { font-size: 14px; opacity: 0.8; margin-bottom: 16px; }
+.btn-promo { background: white; color: var(--primary); text-decoration: none; padding: 10px 15px; border-radius: 6px; font-size: 13px; font-weight: 700; display: inline-block; }
+.close-btn { position: absolute; top: 10px; right: 10px; background: none; border: none; color: white; font-size: 20px; cursor: pointer; opacity: 0.5; }
+
+.hidden { display: none; }
