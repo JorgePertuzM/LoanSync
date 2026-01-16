@@ -1,0 +1,343 @@
+/* prestamo.css - Módulo de Amortización Completa */
+:root {
+    --primary-loan: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg-loan: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --accent-bg: #eff6ff;
+}
+
+body { 
+    font-family: 'Inter', sans-serif; 
+    background-color: var(--bg-loan); 
+    color: var(--text-main); 
+    margin: 0; 
+    padding: 20px; 
+    line-height: 1.5;
+}
+
+.container { 
+    max-width: 1300px; 
+    margin: 0 auto; 
+}
+
+header h1 {
+    font-size: 24px;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+header h1 i {
+    color: var(--primary-loan);
+}
+
+/* Layout Principal */
+.main-layout { 
+    display: grid; 
+    grid-template-columns: 380px 1fr; 
+    gap: 24px; 
+    margin-top: 24px; 
+}
+
+/* Tarjetas y Paneles */
+.card { 
+    background: var(--card-bg); 
+    padding: 24px; 
+    border-radius: 12px; 
+    border: 1px solid var(--border-color); 
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); 
+}
+
+.card h3 {
+    margin-top: 0;
+    font-size: 16px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--accent-bg);
+    padding-bottom: 10px;
+}
+
+/* Formulario */
+.grid-form { 
+    display: grid; 
+    gap: 15px; 
+    margin-bottom: 24px; 
+}
+
+.grid-form label { 
+    font-size: 11px; 
+    font-weight: 700; 
+    text-transform: uppercase; 
+    color: var(--text-muted); 
+    letter-spacing: 0.5px;
+}
+
+.grid-form input, .grid-form select { 
+    padding: 12px; 
+    border: 1px solid var(--border-color); 
+    border-radius: 8px; 
+    font-size: 14px; 
+    transition: border 0.2s;
+    outline: none;
+}
+
+.grid-form input:focus {
+    border-color: var(--primary-loan);
+}
+
+.btn-primary { 
+    width: 100%; 
+    padding: 14px; 
+    background-color: var(--primary-loan); 
+    color: white; 
+    border: none; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-weight: 600; 
+    font-size: 15px;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Resumen de Resultados */
+.summary-card { 
+    margin-top: 20px; 
+    background-color: var(--accent-bg); 
+}
+
+.result-item { 
+    display: flex; 
+    justify-content: space-between; 
+    margin-bottom: 12px; 
+    border-bottom: 1px dashed #bfdbfe; 
+    padding-bottom: 8px; 
+}
+
+.result-item span {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.result-item strong {
+    font-size: 16px;
+    color: var(--primary-loan);
+}
+
+/* Tabla de Amortización */
+.table-container { 
+    overflow-x: auto; 
+    max-height: 600px; 
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    font-size: 13px; 
+    background: white;
+}
+
+th { 
+    background: #f8fafc; 
+    position: sticky; 
+    top: 0; 
+    padding: 14px; 
+    text-align: left; 
+    color: var(--text-muted);
+    font-weight: 600;
+    border-bottom: 2px solid var(--border-color);
+    z-index: 10;
+}
+
+td { 
+    padding: 12px 14px; 
+    border-bottom: 1px solid #f1f5f9; 
+    color: var(--text-main);
+}
+
+tr:hover td {
+    background-color: #fcfcfc;
+}
+
+/* Estilo para el botón de volver en la vista de préstamos */
+.back-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    transition: color 0.2s;
+}
+
+.back-nav:hover {
+    color: var(--primary-loan);
+}
+
+
+/* =========================================
+   ESTILOS DE MARCA Y BANNER
+   ========================================= */
+
+/* --- Estilos del Footer en Documentación --- */
+.article-footer {
+    margin-top: 100px; /* Espacio para que respire el contenido */
+    padding-bottom: 60px;
+    text-align: center;
+}
+
+.footer-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin-bottom: 40px;
+}
+
+.footer-content p {
+    margin: 8px 0;
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+
+.footer-content strong {
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+.expertise-tag {
+    font-size: 0.8rem !important;
+    color: #64748b !important;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-top: 15px !important;
+}
+
+.footer-links {
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: opacity 0.2s;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+    opacity: 0.8;
+}
+
+.tech-stack-info {
+    margin-top: 30px;
+    font-size: 0.75rem;
+    color: #94a3b8;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.tech-stack-info .separator {
+    color: var(--border);
+}
+
+/* BANNER FLOTANTE */
+.floating-banner {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 320px;
+    background: #0f172a; /* Azul muy oscuro / Negro */
+    color: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: slideInUp 0.5s ease-out;
+}
+
+.banner-badge {
+    background: var(--primary);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.floating-banner h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+}
+
+.floating-banner p {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.btn-consultancy {
+    display: block;
+    background: white;
+    color: #0f172a;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: transform 0.2s;
+}
+
+.btn-consultancy:hover {
+    transform: translateY(-2px);
+    background: #f8fafc;
+}
+
+.close-banner {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #475569;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+@keyframes slideInUp {
+    from { transform: translateY(100px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Ajuste para móviles */
+@media (max-width: 480px) {
+    .floating-banner {
+        width: calc(100% - 50px);
+        right: 25px;
+        left: 25px;
+    }
+}

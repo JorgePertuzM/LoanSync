@@ -1,91 +1,247 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Soporte Técnico | LoanSync Pro</title>
+    <title>Docs | LoanSync Pro Financial Engine</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/support.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
-<body>
-    <div class="main-wrapper">
-        <div class="support-container">
-            <header class="support-header">
-                <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Volver al Calculador</a>
-                <h1>Centro de Soporte <span>Técnico</span></h1>
-                <p>Documentación de lógica y parámetros de LoanSync Pro</p>
-            </header>
 
-            <div class="accordion">
-                <div class="accordion-item">
-                    <button class="accordion-header">
-                        <span><i class="fa-solid fa-right-to-bracket"></i> Parámetros de Entrada</span>
-                        <i class="fa-solid fa-chevron-down"></i>
-                    </button>
-                    <div class="accordion-content">
-                        <p>Para un cálculo preciso y sincronizado, el sistema requiere tres datos fundamentales:</p>
-                        <ul>
-                            <li><strong>Interés Mensual:</strong> Porcentaje de rédito nominal pactado por mes.</li>
-                            <li><strong>Saldo Total con Interés:</strong> Suma total proyectada de las cuotas pendientes (Capital + Interés).</li>
-                            <li><strong>Cuotas Faltantes:</strong> Cantidad de periodos quincenales restantes en el plan de pagos.</li>
-                        </ul>
-                        <p><small><em>*Nota: La cuota quincenal es calculada automáticamente por el sistema para eliminar el error humano.</em></small></p>
-                    </div>
-                </div>
+<body class="docs-layout">
 
-                <div class="accordion-item">
-                    <button class="accordion-header">
-                        <span><i class="fa-solid fa-gears"></i> Lógica de Procesamiento Interno</span>
-                        <i class="fa-solid fa-chevron-down"></i>
-                    </button>
-                    <div class="accordion-content">
-                        <p>El sistema opera bajo un <strong>Algoritmo de Tasa Efectiva Quincenal</strong> mediante la fórmula de equivalencia:</p>
-                        <p style="text-align: center; font-family: monospace; background: #f1f5f9; padding: 10px; border-radius: 6px;">
-                            $i_{q} = (1 + i_{m})^{1/2} - 1$
-                        </p>
-                        <p>Primero, se determina la <strong>Cuota Quincenal de Sincronización</strong> dividiendo el Saldo Total entre los periodos. Luego, se aplica el <strong>Factor Francés de Amortización</strong> para extraer el valor presente (Capital) de forma exacta, evitando estimaciones lineales simples.</p>
-                    </div>
-                </div>
+    <aside class="docs-sidebar">
+        <div class="sidebar-header">
+            <div class="logo-area">
+                <span class="logo-text">LoanSync <span>Docs</span></span>
+            </div>
+        </div>
 
-                <div class="accordion-item">
-                    <button class="accordion-header">
-                        <span><i class="fa-solid fa-right-from-bracket"></i> Valores de Salida (Resultados)</span>
-                        <i class="fa-solid fa-chevron-down"></i>
-                    </button>
-                    <div class="accordion-content">
-                        <p>El sistema entrega tres resultados clave:</p>
-                        <ul>
-                            <li><strong>Cuota Quincenal Calculada:</strong> El monto fijo resultante de la distribución del saldo.</li>
-                            <li><strong>Capital Calculado (Salida):</strong> El dinero real (valor presente) que el cliente adeuda hoy, excluyendo intereses futuros.</li>
-                            <li><strong>Tasa Quincenal Efectiva:</strong> Indicador de auditoría para verificar la transparencia del cálculo.</li>
-                        </ul>
-                    </div>
-                </div>
+        <nav class="sidebar-nav">
+            <div class="nav-group">
+                <h4>Introducción</h4>
+                <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Volver al App</a>
+                <a href="#" class="nav-link active" data-section="bienvenida">Bienvenida</a>
             </div>
 
-            <footer class="support-footer">
-                <p>© 2026 Desarrollado por Ing. Jorge Pertuz M.</p>
-                <p>Expertise en Sistemas SaaS y Web Applications a la medida.</p>
-            </footer>
-        </div>
+            <div class="nav-group">
+                <h4>Sincronización de Capital</h4>
+                <a href="#" class="nav-link" data-section="parametros-sinc">Parámetros de Entrada</a>
+                <a href="#" class="nav-link" data-section="algoritmo-vp">Algoritmo Valor Presente</a>
+            </div>
+
+            <div class="nav-group">
+                <h4>Módulo de Préstamos</h4>
+                <a href="#" class="nav-link" data-section="flujo-prestamo">Flujo de Creación</a>
+                <a href="#" class="nav-link" data-section="conversion-tasas">Conversión de Tasas</a>
+            </div>
+
+            <div class="nav-group">
+                <h4>Amortización</h4>
+                <a href="#" class="nav-link" data-section="sistema-frances">Sistema Francés</a>
+                <a href="#" class="nav-link" data-section="precision-num">Precisión Numérica</a>
+            </div>
+        </nav>
+    </aside>
+
+    <main class="docs-main">
+        
+        <div id="docs-content">
+            </div>
+
+        <footer class="article-footer">
+            <div class="footer-divider"></div>
+            <div class="footer-content">
+                <p>© 2026 <strong>LoanSync Pro</strong> | Sistema de Gestión Financiera</p>
+                <p>Creado por <strong>Ingeniero Jorge Pertuz M.</strong></p>
+                <p class="expertise-tag">Full Stack Developer | Experto en Soluciones SaaS</p>
+                
+                <div class="footer-links">
+                    <a href="https://linkedin.com/in/tu-perfil" target="_blank">
+                        <i class="fa-brands fa-linkedin"></i> Ver Perfil Profesional
+                    </a>
+                </div>
+                
+                <div class="tech-stack-info">
+                    <span>Engine: VBA Legacy 2021</span>
+                    <span class="separator">•</span>
+                    <span>UI: Modern Web Standard</span>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <div class="floating-banner" id="consultancyBanner">
+        <button class="close-banner"
+            onclick="document.getElementById('consultancyBanner').style.display='none'">&times;</button>
+        <div class="banner-badge">Expert Services</div>
+        <h3>Full Stack Development</h3>
+        <p>Sistemas Web a medida y soluciones SaaS escalables.</p>
+        <a href="https://wa.me/tu-numero" class="btn-consultancy" target="_blank">Contratar Consultoría</a>
     </div>
 
+    <aside class="docs-toc">
+        <h4>Referencia Rápida</h4>
+        <div id="quick-links">
+        </div>
+    </aside>
+
+    <footer class="article-footer">
+        <div class="footer-content">
+            <p>© 2026 <strong>LoanSync Pro</strong> | Sistema de Gestión Financiera</p>
+            <p>Desarrollado por el <strong>Ing. Jorge Pertuz M.</strong></p>
+            <p class="expertise-tag">Expertise en Sistemas SaaS y Web Applications a la medida.</p>
+            <div class="footer-links">
+                <a href="https://linkedin.com/in/jorgepertuz" target="_blank"><i class="fa-brands fa-linkedin"></i>
+                    Perfil Profesional</a>
+            </div>
+        </div>
+    </footer>
+
     <script>
-        document.querySelectorAll('.accordion-header').forEach(button => {
-            button.addEventListener('click', () => {
-                const accordionItem = button.parentElement;
-                const isActive = accordionItem.classList.contains('active');
-                
-                // Cerrar otros items (opcional, para un efecto más limpio)
-                document.querySelectorAll('.accordion-item').forEach(item => item.classList.remove('active'));
-                
-                if (!isActive) {
-                    accordionItem.classList.add('active');
-                }
+        // BASE DE DATOS DE LA DOCUMENTACIÓN (Contenido)
+        const docsData = {
+            bienvenida: {
+                title: "Arquitectura Financiera de LoanSync Pro",
+                breadcrumb: "Documentación / Inicio",
+                content: `
+                    <p class="lead">Bienvenido a la referencia técnica oficial. Este motor financiero replica la precisión de sistemas bancarios comerciales para la gestión de cartera quincenal.</p>
+                    <div class="info-alert">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span><strong>Engine Core:</strong> Desarrollado para sincronizar saldos manuales con proyecciones de amortización francesa real.</span>
+                    </div>
+                `
+            },
+            "parametros-sinc": {
+                title: "Parámetros de Sincronización",
+                breadcrumb: "Sincronización / Parámetros",
+                content: `
+                    <p>El módulo de sincronización requiere tres variables clave para realizar el "re-engineering" del capital adeudado:</p>
+                    <table class="docs-table">
+                        <thead><tr><th>Variable</th><th>Origen</th><th>Uso</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>Interés Mensual</code></td><td>Contrato</td><td>Base para cálculo de tasa efectiva quincenal.</td></tr>
+                            <tr><td><code>Saldo Total</code></td><td>Estado Cuenta</td><td>Monto acumulado (Capital + Intereses proyectados).</td></tr>
+                            <tr><td><code>Cuotas Faltantes</code></td><td>Plan Pagos</td><td>N° de periodos para la extracción de Valor Presente.</td></tr>
+                        </tbody>
+                    </table>
+                `
+            },
+            "algoritmo-vp": {
+                title: "Algoritmo de Valor Presente",
+                breadcrumb: "Sincronización / Matemáticas",
+                content: `
+                    <p>Utilizamos el factor de recuperación de capital invertido para hallar el capital hoy ($VP$):</p>
+                    <div class="code-block">
+                        <div class="code-header">Fórmula de Sincronización</div>
+                        <div class="code-content">$VP = R \\times \\frac{1 - (1 + i)^{-n}}{i}$</div>
+                    </div>
+                    <p>Donde <strong>R</strong> es la cuota calculada como $Saldo Total / Periodos$.</p>
+                `
+            },
+            "flujo-prestamo": {
+                title: "Flujo de Creación de Préstamos",
+                breadcrumb: "Préstamos / Operación",
+                content: `
+                    <p>A diferencia de la sincronización, este flujo es predictivo. Sigue este orden lógico:</p>
+                    <div class="step-card">
+                        <div class="step-num">1</div>
+                        <div><strong>Input de Capital:</strong> Se ingresa el desembolso inicial solicitado por el cliente.</div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num">2</div>
+                        <div><strong>Selección de Tasa:</strong> El sistema permite EA, EM o EQ.</div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num">3</div>
+                        <div><strong>Cálculo de Cuota Fija:</strong> Se aplica la fórmula francesa para determinar el pago constante.</div>
+                    </div>
+                `
+            },
+            "conversion-tasas": {
+                title: "Conversión de Tasas (VBA Legacy)",
+                breadcrumb: "Préstamos / Tasas",
+                content: `
+                    <p>El sistema hereda la lógica de <code>obtenerTasaPorPeriodo</code> de Microsoft Access para asegurar paridad financiera:</p>
+                    <div class="code-block">
+                        <div class="code-header">Lógica de Conversión Quincenal</div>
+                        <div class="code-content">$i_{q} = (1 + i_{Base})^{\\frac{1}{n}} - 1$</div>
+                    </div>
+                    <ul>
+                        <li>Para <strong>Efectivo Mensual (EM):</strong> $n = 2$</li>
+                        <li>Para <strong>Efectivo Anual (EA):</strong> $n = 24$</li>
+                    </ul>
+                `
+            },
+            "sistema-frances": {
+                title: "Sistema Francés de Amortización",
+                breadcrumb: "Amortización / Algoritmo",
+                content: `
+                    <p>Implementación de cuotas constantes. Cada pago se descompone dinámicamente:</p>
+                    <div class="formula-grid">
+                        <div class="f-item"><strong>Interés:</strong> $Saldo \\times i$</div>
+                        <div class="f-item"><strong>Abono Capital:</strong> $Cuota - Interés$</div>
+                    </div>
+                    <p>Este método asegura que el cliente pague más intereses al principio y más capital al final del crédito.</p>
+                `
+            },
+            "precision-num": {
+                title: "Precisión Numérica y Redondeo",
+                breadcrumb: "Amortización / Contabilidad",
+                content: `
+                    <p>Para evitar descuadres de centavos, el motor utiliza <code>.toFixed(2)</code> en cada paso del loop de amortización, replicando el comportamiento de SQL Server.</p>
+                    <div class="info-alert info">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>El saldo final se fuerza a 0.00 mediante un <code>Math.max(0, ...)</code> en la última cuota para absorber errores de coma flotante de JS.</span>
+                    </div>
+                `
+            }
+        };
+
+        // MANEJADOR DE NAVEGACIÓN
+        function loadSection(sectionId) {
+            const data = docsData[sectionId];
+            if (!data) return;
+
+            const mainElement = document.getElementById('docs-content');
+            mainElement.innerHTML = `
+                <article class="docs-article animate-fade">
+                    <header class="article-header">
+                        <span class="breadcrumb">${data.breadcrumb}</span>
+                        <h1>${data.title}</h1>
+                    </header>
+                    <div class="article-body">
+                        ${data.content}
+                    </div>
+                </article>
+            `;
+
+            // Actualizar enlaces activos
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-section') === sectionId) link.classList.add('active');
+            });
+
+            // Scroll al inicio
+            window.scrollTo(0, 0);
+        }
+
+        // Event Listeners
+        document.querySelectorAll('.nav-link[data-section]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                loadSection(link.getAttribute('data-section'));
             });
         });
+
+        // Carga inicial
+        loadSection('bienvenida');
     </script>
 </body>
+
 </html>

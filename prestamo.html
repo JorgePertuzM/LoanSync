@@ -1,0 +1,111 @@
+<!-- prestamo.html -->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>LoanSync Pro - Módulo de Préstamos</title>
+    <link rel="stylesheet" href="css/prestamos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="back-nav">
+                <i class="fa-solid fa-arrow-left"></i> Volver al Calculador
+            </a>
+            <h1><i class="fa-solid fa-file-invoice-dollar"></i> Módulo de Préstamos</h1>
+        </header>
+
+        <div class="main-layout">
+            <section class="input-panel">
+                <div class="card">
+                    <h3>Datos del Préstamo</h3>
+                    <div class="grid-form">
+                        <label>Monto Solicitado</label>
+                        <input type="number" id="monto" placeholder="0.00">
+
+                        <label>N° Periodos (Quincenas)</label>
+                        <input type="number" id="periodos" placeholder="0">
+
+                        <label>Tasa de Interés (%)</label>
+                        <input type="number" id="tasa" step="0.001">
+
+                        <label>Tipo de Tasa</label>
+                        <select id="tipoTasa">
+                            <option value="EM (Efectivo Mensual)">EM (Efectivo Mensual)</option>
+                            <option value="EA (Efectivo Anual)">EA (Efectivo Anual)</option>
+                            <option value="EQ (Efectivo Quincenal)">EQ (Efectivo Quincenal)</option>
+                        </select>
+                    </div>
+                    <button id="btnCalcular" class="btn-primary">Ejecutar Cálculo</button>
+                </div>
+
+                <div class="card summary-card">
+                    <h3>Resultados del Sistema</h3>
+                    <div class="result-item"><span>Cuota Fija:</span> <strong id="resCuota">$0.00</strong></div>
+                    <div class="result-item"><span>Interés Total:</span> <strong id="resInteres">$0.00</strong></div>
+                    <div class="result-item"><span>Total a Pagar:</span> <strong id="resTotal">$0.00</strong></div>
+                </div>
+            </section>
+
+            <section class="table-panel">
+                <div class="card">
+                    <h3>Plan de Pagos (Amortización Francesa)</h3>
+                    <div class="table-container">
+                        <table id="tablaAmortizacion">
+                            <thead>
+                                <tr>
+                                    <th>Cuota</th>
+                                    <th>Saldo Inicial</th>
+                                    <th>Interés</th>
+                                    <th>Capital</th>
+                                    <th>Total Cuota</th>
+                                    <th>Saldo Final</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer class="article-footer">
+            <div class="footer-divider"></div>
+            <div class="footer-content">
+                <p>© 2026 <strong>LoanSync Pro</strong> | Sistema de Gestión Financiera</p>
+                <p>Creado por <strong>Ingeniero Jorge Pertuz M.</strong></p>
+                <p class="expertise-tag">Full Stack Developer | Experto en Soluciones SaaS</p>
+                
+                <div class="footer-links">
+                    <a href="https://linkedin.com/in/tu-perfil" target="_blank">
+                        <i class="fa-brands fa-linkedin"></i> Ver Perfil Profesional
+                    </a>
+                </div>
+                
+                <div class="tech-stack-info">
+                    <span>Engine: VBA Legacy 2021</span>
+                    <span class="separator">•</span>
+                    <span>UI: Modern Web Standard</span>
+                </div>
+            </div>
+        </footer>
+
+    <div class="floating-banner" id="consultancyBanner">
+        <button class="close-banner"
+            onclick="document.getElementById('consultancyBanner').style.display='none'">&times;</button>
+        <div class="banner-badge">Expert Services</div>
+        <h3>Full Stack Development</h3>
+        <p>Sistemas Web a medida y soluciones SaaS escalables.</p>
+        <a href="https://wa.me/tu-numero" class="btn-consultancy" target="_blank">Contratar Consultoría</a>
+    </div>
+
+    <script src="js/logic.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+
+</html>

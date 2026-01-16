@@ -188,6 +188,44 @@ input[type=number] {
     transform: translateY(-1px);
 }
 
+/* Contenedor de enlaces de navegación */
+.navigation-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.module-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+/* El link de soporte (estilo simple) */
+.module-link:not(.primary) {
+    color: #64748b;
+    background: #f1f5f9;
+}
+
+/* El nuevo link de préstamos (estilo destacado) */
+.module-link.primary {
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+}
+
+.module-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
 
 /* Banner Publicitario */
 .promo-banner {

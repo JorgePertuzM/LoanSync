@@ -1,66 +1,408 @@
-/* Soporte Técnico - Estilos Especiales */
-.support-container {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    border-radius: 16px;
-    padding: 30px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+/* =========================================
+   VARIABLES Y CONFIGURACIÓN BASE
+   ========================================= */
+:root {
+    --sidebar-width: 280px;
+    --toc-width: 240px;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --text-main: #334155;
+    --text-dark: #0f172a;
+    --bg-light: #f8fafc;
+    --border: #e2e8f0;
+    --code-bg: #1e293b;
+    --white: #ffffff;
 }
 
-.support-header { margin-bottom: 30px; }
-.support-header h1 { font-size: 22px; color: #0f172a; margin: 15px 0 5px; }
-.support-header h1 span { color: #2563eb; }
-.back-link { text-decoration: none; color: #64748b; font-size: 14px; font-weight: 600; transition: 0.2s; }
-.back-link:hover { color: #2563eb; }
+body.docs-layout {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr var(--toc-width);
+    min-height: 100vh;
+    background: var(--white);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+}
 
-/* Acordeón */
-.accordion { display: flex; flex-direction: column; gap: 10px; }
-.accordion-item {
-    border: 1px solid #e2e8f0;
+/* Animación para el cambio de contenido dinámico */
+.animate-fade {
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   SIDEBAR IZQUIERDO (NAVEGACIÓN)
+   ========================================= */
+.docs-sidebar {
+    background: var(--bg-light);
+    border-right: 1px solid var(--border);
+    padding: 30px 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar-header .logo-text {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.sidebar-header .logo-text span { color: var(--primary); }
+
+.nav-group { margin-top: 30px; }
+.nav-group h4 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    text-decoration: none;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    border-radius: 6px;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.nav-link:hover { background: #e2e8f0; color: var(--primary); }
+.nav-link.active { 
+    background: var(--white); 
+    color: var(--primary); 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1); 
+    font-weight: 600; 
+}
+
+/* =========================================
+   CONTENIDO CENTRAL (ARTÍCULOS)
+   ========================================= */
+.docs-main {
+    padding: 60px 80px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.article-header { margin-bottom: 40px; }
+.breadcrumb { font-size: 0.8rem; color: var(--primary); font-weight: 600; text-transform: uppercase; }
+
+.article-header h1 {
+    font-size: 2.5rem;
+    color: var(--text-dark);
+    margin: 10px 0;
+    letter-spacing: -0.02em;
+}
+
+.lead { font-size: 1.25rem; color: #64748b; line-height: 1.6; }
+
+section { margin-top: 50px; }
+h2 {
+    font-size: 1.75rem;
+    color: var(--text-dark);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   ELEMENTOS TÉCNICOS Y DOCUMENTACIÓN
+   ========================================= */
+
+/* Tablas de Parámetros */
+.docs-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.9rem;
+}
+
+.docs-table th { background: var(--bg-light); padding: 12px; text-align: left; border-bottom: 2px solid var(--border); }
+.docs-table td { padding: 12px; border-bottom: 1px solid var(--border); }
+
+/* Estilo de Código (Inline) */
+code { 
+    font-family: 'Fira Code', monospace; 
+    color: var(--primary); 
+    background: #eff6ff; 
+    padding: 2px 6px; 
+    border-radius: 4px; 
+    font-size: 0.9em;
+}
+
+/* Bloques de Fórmulas Destacadas */
+.code-block {
+    background: var(--code-bg);
     border-radius: 12px;
     overflow: hidden;
-    background: #fff;
-    transition: 0.3s;
+    margin: 25px 0;
 }
 
-.accordion-header {
-    width: 100%;
-    padding: 18px 22px;
+.code-header { background: #334155; padding: 10px 20px; color: #94a3b8; font-size: 0.8rem; font-family: 'Fira Code'; }
+.code-content { padding: 30px; color: var(--white); text-align: center; font-size: 1.4rem; }
+
+/* Grid de fórmulas secundarias */
+.formula-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.f-item {
+    background: #eff6ff;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #bfdbfe;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #1e40af;
+}
+
+/* Tarjetas de Pasos (Workflow) */
+.step-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--bg-light);
+    border: 1px solid var(--border);
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.step-num {
+    background: var(--primary);
+    color: var(--white);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   ALERTAS E INFORMACIÓN
+   ========================================= */
+.info-alert {
+    background: #f0f9ff;
+    border-left: 4px solid var(--primary);
+    padding: 16px;
+    display: flex;
+    gap: 15px;
+    border-radius: 0 8px 8px 0;
+    margin: 30px 0;
+    color: #0369a1;
+}
+
+/* Variante de Alerta de Advertencia/Info */
+.info-alert.info {
+    background: #fffbeb;
+    border-color: #f59e0b;
+    color: #92400e;
+}
+
+/* =========================================
+   SIDEBAR DERECHO (TOC)
+   ========================================= */
+.docs-toc {
+    padding: 60px 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.docs-toc h4 { font-size: 0.8rem; text-transform: uppercase; color: var(--text-dark); margin-bottom: 15px; }
+.docs-toc ul { list-style: none; padding: 0; }
+.docs-toc li { margin: 12px 0; }
+.docs-toc a { text-decoration: none; color: #64748b; font-size: 0.85rem; transition: color 0.2s; }
+.docs-toc a:hover { color: var(--primary); }
+
+/* =========================================
+   PIE DE PÁGINA
+   ========================================= */
+.article-footer {
+    margin-top: 80px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+/* =========================================
+   ESTILOS DE MARCA Y BANNER
+   ========================================= */
+
+/* --- Estilos del Footer en Documentación --- */
+.article-footer {
+    margin-top: 100px; /* Espacio para que respire el contenido */
+    padding-bottom: 60px;
+    text-align: center;
+}
+
+.footer-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin-bottom: 40px;
+}
+
+.footer-content p {
+    margin: 8px 0;
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+
+.footer-content strong {
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+.expertise-tag {
+    font-size: 0.8rem !important;
+    color: #64748b !important;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-top: 15px !important;
+}
+
+.footer-links {
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: opacity 0.2s;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+    opacity: 0.8;
+}
+
+.tech-stack-info {
+    margin-top: 30px;
+    font-size: 0.75rem;
+    color: #94a3b8;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.tech-stack-info .separator {
+    color: var(--border);
+}
+
+/* BANNER FLOTANTE */
+.floating-banner {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 320px;
+    background: #0f172a; /* Azul muy oscuro / Negro */
+    color: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: slideInUp 0.5s ease-out;
+}
+
+.banner-badge {
+    background: var(--primary);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.floating-banner h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+}
+
+.floating-banner p {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.btn-consultancy {
+    display: block;
+    background: white;
+    color: #0f172a;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: transform 0.2s;
+}
+
+.btn-consultancy:hover {
+    transform: translateY(-2px);
+    background: #f8fafc;
+}
+
+.close-banner {
+    position: absolute;
+    top: 10px;
+    right: 15px;
     background: none;
     border: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    color: #475569;
+    font-size: 20px;
     cursor: pointer;
-    font-family: 'Inter', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    color: #1e293b;
 }
 
-.accordion-header i { color: #2563eb; }
-.accordion-header .fa-chevron-down { font-size: 12px; transition: 0.3s; color: #94a3b8; }
-
-.accordion-content {
-    max-height: 0;
-    overflow: hidden;
-    padding: 0 22px;
-    transition: 0.3s ease-out;
-    color: #64748b;
-    font-size: 14px;
-    line-height: 1.6;
+@keyframes slideInUp {
+    from { transform: translateY(100px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
 }
 
-/* Estado Activo */
-.accordion-item.active { border-color: #2563eb; box-shadow: 0 4px 12px rgba(37,99,235,0.08); }
-.accordion-item.active .accordion-content { max-height: 300px; padding-bottom: 22px; }
-.accordion-item.active .fa-chevron-down { transform: rotate(180deg); }
 
-.support-footer {
-    margin-top: 40px;
-    text-align: center;
-    font-size: 12px;
-    color: #94a3b8;
-    border-top: 1px solid #f1f5f9;
-    padding-top: 20px;
+/* =========================================
+   RESPONSIVE (ADAPTABILIDAD)
+   ========================================= */
+@media (max-width: 1100px) {
+    body.docs-layout { grid-template-columns: var(--sidebar-width) 1fr; }
+    .docs-toc { display: none; }
+}
+
+@media (max-width: 768px) {
+    body.docs-layout { grid-template-columns: 1fr; }
+    .docs-sidebar { display: none; }
+    .docs-main { padding: 40px 20px; }
+}
+
+/* Ajuste para móviles */
+@media (max-width: 480px) {
+    .floating-banner {
+        width: calc(100% - 50px);
+        right: 25px;
+        left: 25px;
+    }
 }
